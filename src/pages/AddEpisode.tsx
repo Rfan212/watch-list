@@ -1,9 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
-import type { Epis } from '@/types/Film';
-import { useNavigate } from 'react-router-dom';
+import type { Film, Epis } from '@/types/Film';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export default function AddEpisode() {
+  const { id } = useParams();
   const navigate = useNavigate();
   function handleClick() {
     navigate('/showdetails');
@@ -16,13 +17,12 @@ export default function AddEpisode() {
   const [status, setStatus] = useState(false);
 
   //   TOMBOL SAVE
-  const saveEps = () => {
-    const savedEpis = localStorage.getItem('episod');
-
-    const episod: Epis[] = savedEpis ? JSON.parse(savedEpis) : [];
+  const saveEps = (filmId: number) => {
+    const savedEpis = localStorage.getItem('films');
+    const episod: Film[] = savedEpis ? JSON.parse(savedEpis) : [];
 
     const newEpis: Epis = {
-      id: episod.length > 0 ? Math.max(...episod.map((epis) => epis.id)) + 1 : 1,
+      id: Date.now(),
       epsNum,
       epsTit,
       platform,
@@ -30,9 +30,18 @@ export default function AddEpisode() {
       status,
     };
 
-    localStorage.setItem('episod', JSON.stringify([...episod, newEpis]));
+    const updatedEpisode = episod.map((film) =>
+      film.id === filmId
+        ? {
+            ...film,
+            episodes: [...(film.episodes ?? []), newEpis],
+          }
+        : film,
+    );
 
-    navigate('/showdetails');
+    localStorage.setItem('films', JSON.stringify(updatedEpisode));
+
+    navigate('/');
   };
   return (
     <div className="flex flex-col items-center">
@@ -83,7 +92,7 @@ export default function AddEpisode() {
         </div>
       </div>
       <div className="">
-        <Button onClick={saveEps}>Save Episode</Button>
+        <Button onClick={() => saveEps(Number(id))}>Save Episode</Button>
       </div>
     </div>
   );

@@ -54,6 +54,9 @@ export default function Home() {
                   <img className="row-span-3 max-h-50 max-w-50" src={film.image} alt={film.title} />
                   <h1>{film.title}</h1>
                   <p>{film.type}</p>
+                  <p onClick={() => navigate(`/film/${film.id}`)} className="cursor-pointer">
+                    Klik
+                  </p>
                 </div>
               </div>
             ))

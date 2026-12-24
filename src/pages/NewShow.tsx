@@ -19,6 +19,7 @@ export default function NewShow() {
   const [title, setTitle] = useState('');
   const [type, setType] = useState('');
   const [des, setDes] = useState('');
+  const [episodes] = useState([]);
 
   // INPUT UPLOAD GAMBAR
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -63,11 +64,12 @@ export default function NewShow() {
       type,
       des,
       image,
+      episodes,
     };
 
     localStorage.setItem('films', JSON.stringify([...films, newFilm]));
 
-    navigate('/showdetails');
+    navigate('/');
   };
 
   return (

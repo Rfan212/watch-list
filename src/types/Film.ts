@@ -1,11 +1,3 @@
-export interface Film {
-  id: number;
-  title: string;
-  type: string;
-  des: string;
-  image: string;
-}
-
 export interface Epis {
   id: number;
   epsNum: string;
@@ -13,4 +5,13 @@ export interface Epis {
   platform: string;
   link: string;
   status: boolean;
+}
+
+export interface Film {
+  id: number;
+  title: string;
+  type: string;
+  des: string;
+  image: string;
+  episodes: Epis[];
 }

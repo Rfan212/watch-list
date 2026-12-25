@@ -15,6 +15,7 @@ export default function AddEpisode() {
   const [platform, setPlatform] = useState('');
   const [link, setLink] = useState('');
   const [status, setStatus] = useState(false);
+  const [season, setSeason] = useState('');
 
   //   TOMBOL SAVE
   const saveEps = (filmId: number) => {
@@ -28,6 +29,7 @@ export default function AddEpisode() {
       platform,
       link,
       status,
+      season,
     };
 
     const updatedEpisode = episod.map((film) =>
@@ -41,7 +43,7 @@ export default function AddEpisode() {
 
     localStorage.setItem('films', JSON.stringify(updatedEpisode));
 
-    navigate('/');
+    navigate(`/film/${id}`);
   };
   return (
     <div className="flex flex-col items-center">
@@ -58,7 +60,7 @@ export default function AddEpisode() {
           className="border"
           value={epsNum}
           onChange={(e) => {
-            if (!/^[0-9]*$/.test(e.target.value)) {
+            if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
               alert('Masukkan angka yang benar');
             } else {
               setEpsNum(e.target.value);
@@ -77,6 +79,21 @@ export default function AddEpisode() {
           Link (Youtube/Netflix/Others) <span className="text-red-600">*</span>
         </p>
         <input type="text" className="border" value={link} onChange={(e) => setLink(e.target.value)} />
+        <p>
+          Season <span className="text-red-600">*</span>
+        </p>
+        <input
+          type="text"
+          className="border"
+          value={season}
+          onChange={(e) => {
+            if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
+              alert('Masukkan angka yang benar');
+            } else {
+              setSeason(e.target.value);
+            }
+          }}
+        />
       </div>
       <div className="">
         <p>Status</p>

@@ -9,6 +9,21 @@ const options = [
   { value: 'Movie', label: 'Movie' },
 ];
 
+const customStyles = {
+  control: (provided: any) => ({
+    ...provided,
+    width: '100%',
+    borderRadius: '8px',
+    boxShadow: 'none',
+    textAlign: 'left',
+  }),
+  option: (provided: any, state: any) => ({
+    ...provided,
+    color: state.isSelected ? 'black' : 'grey',
+    backgroundColor: state.isSelected ? 'Lightgrey' : 'White',
+  }),
+};
+
 export default function NewShow() {
   const navigate = useNavigate();
   function handleClick() {
@@ -73,36 +88,50 @@ export default function NewShow() {
   };
 
   return (
-    <div className="mx-100">
-      <div className="flex gap-3 ">
-        <Button onClick={handleClick}>←</Button>
-        <h2>Add New Show / Movie</h2>
-      </div>
-      <div className="grid grid-flow-col grid-rows-3 gap-4">
-        <div className="w-80 h-120 border rounded-lg row-span-3">
-          <input type="file" accept="image/*" onChange={handleUpload} />
-          {image && <img src={image} alt="preview" width="150" />}
+    <div className="bg-gray-900 text-gray-50">
+      <div className="mx-30 h-screen">
+        <div className="flex gap-10 py-5 ">
+          <Button variant="outline" onClick={handleClick} className="bg-purple-600">
+            ←
+          </Button>
+          <h2 className="text-2xl">Add New Show / Movie</h2>
         </div>
-        <div className="">
-          <p>
-            Title <span className="text-red-600">*</span>
-          </p>
-          <input type="text" placeholder="e.g. Attack on Titan" className="border rounded-sm" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <div className="grid grid-flow-col grid-rows-4 grid-cols-2 gap-10 h-100">
+          <div className="w-full h-100 border rounded-lg row-span-4 overflow-hidden relative">
+            <label htmlFor="imageUpload" className="cursor-pointer flex flex-col h-full justify-center items-center">
+              <p>
+                Upload poster <span className="text-red-600">*</span>
+              </p>
+              <p>JPG, PNG, WEBP (Max. 2MB)</p>
+            </label>
+            <input type="file" accept="image/*" onChange={handleUpload} className="hidden" id="imageUpload" />
+            {image && <img src={image} alt="preview" width="150" className="absolute inset-0 w-full h-full object-cover" />}
+          </div>
+          <div className="">
+            <p>
+              Title <span className="text-red-600">*</span>
+            </p>
+            <input type="text" placeholder="e.g. Attack on Titan" className="border rounded-sm w-full h-10 ps-3" value={title} onChange={(e) => setTitle(e.target.value)} />
+          </div>
+          <div>
+            <p>
+              Type <span className="text-red-600">*</span>
+            </p>
+            <Select options={options} styles={customStyles} onChange={(selected) => setType(selected?.value ?? '')}></Select>
+          </div>
+          <div className="row-span-2 flex flex-col min-h-0">
+            <p>Description (optional)</p>
+            <textarea name="" id="" className="border rounded-sm w-full flex-2 min-h-0 resize-none p-3" placeholder="Short description about this show or movie..." value={des} onChange={(e) => setDes(e.target.value)}></textarea>
+          </div>
         </div>
-        <div>
-          <p>
-            Type <span className="text-red-600">*</span>
-          </p>
-          <Select options={options} onChange={(selected) => setType(selected?.value ?? '')}></Select>
+        <div className="flex justify-end mt-10 gap-5">
+          <Button variant="outline" onClick={handleClick} className="bg-purple-600">
+            Cancel
+          </Button>
+          <Button variant="outline" onClick={saveFilm} className="bg-purple-600">
+            Save
+          </Button>
         </div>
-        <div>
-          <p>Description (optional)</p>
-          <textarea name="" id="" className="border" value={des} onChange={(e) => setDes(e.target.value)}></textarea>
-        </div>
-      </div>
-      <div className="">
-        <Button onClick={handleClick}>Cancel</Button>
-        <Button onClick={saveFilm}>Save</Button>
       </div>
     </div>
   );

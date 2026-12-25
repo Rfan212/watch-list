@@ -33,6 +33,7 @@ export default function TheShowDetails() {
   }, []);
 
   //   HAPUS DATA EPIS
+  const [, setFilms] = useState<Film[]>([]);
   const deleteEpis = (episodeId: number) => {
     const updatedEpis = films.map((episod) =>
       episod.id === Number(id)
@@ -46,6 +47,15 @@ export default function TheShowDetails() {
     localStorage.setItem('films', JSON.stringify(updatedEpis));
 
     setEpisod((prev) => prev.filter((epis) => epis.id !== episodeId));
+  };
+
+  //   HAPUS DATA FILM
+  const deleteFilm = (id: number) => {
+    const updatedFilm = films.filter((film) => film.id !== id);
+
+    setFilms(updatedFilm);
+
+    localStorage.setItem('films', JSON.stringify(updatedFilm));
   };
 
   if (!film) {
@@ -64,6 +74,7 @@ export default function TheShowDetails() {
           <Link to={`/edit-film/${film.id}`}>
             <Button>Edit</Button>
           </Link>
+          <Button onClick={() => deleteFilm(film.id)}>Hapus</Button>
         </div>
       </div>
       <div className="grid grid-flow-col grid-rows-3 gap-4">
@@ -77,6 +88,9 @@ export default function TheShowDetails() {
         <Button className="ms-auto" onClick={toEpisode}>
           +Add Episodes
         </Button>
+      </div>
+      <div className="">
+        <input type="text" placeholder="Search season" className="border rounded-lg"></input>
       </div>
       <div className="h-50 w-full border">
         {episodes.length === 0 ? (
@@ -92,8 +106,12 @@ export default function TheShowDetails() {
               <a href={epis.link}>
                 <p>Link</p>
               </a>
+              <p>{epis.season}</p>
               <p>{epis.status ? 'Completed' : 'Watcing'}</p>
               <Button onClick={() => deleteEpis(epis.id)}> Hapus</Button>
+              <Link to={`/edit-film/${film.id}`}>
+                <Button>Edit</Button>
+              </Link>
             </div>
           ))
         )}

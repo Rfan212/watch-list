@@ -19,44 +19,60 @@ export default function Home() {
     }
   }, []);
 
-  //   HAPUS DATA FILM
-  const deleteFilm = (id: number) => {
-    const updatedFilm = films.filter((film) => film.id !== id);
+  // FILTER NAMA FILM
+  const [search, setSearch] = useState('');
 
-    setFilms(updatedFilm);
+  const filterFilm = films.filter((film) => film.title.toLowerCase().includes(search.toLowerCase()));
 
-    localStorage.setItem('films', JSON.stringify(updatedFilm));
+  // PRESENTASE WATCH
+  const progresWatch = (film: Film) => {
+    const totalEpisode = film.episodes.length;
+
+    if (totalEpisode === 0) return 0;
+
+    const watchEpis = film.episodes.filter((eps) => eps.status === true).length;
+
+    return Math.round((watchEpis / totalEpisode) * 100);
   };
 
   return (
-    <div className="">
-      <div className="flex justify-self-center py-4 gap-10">
-        <h1>MyWatch</h1>
-        <input type="text" placeholder="Search my watchlist" className="border rounded-lg"></input>
-        <Button onClick={handleClick}>+ Add New</Button>
+    <div className="bg-gray-900 text-gray-50">
+      <div className="flex mx-20 py-4">
+        <h1 className="text-3xl">MyWatch</h1>
+        <div className="flex ms-auto gap-5">
+          <input type="text" placeholder="Search my watchlist.." className="border rounded-lg px-3" value={search} onChange={(e) => setSearch(e.target.value)}></input>
+          <Button variant="outline" onClick={handleClick} className="bg-purple-600">
+            + Add New
+          </Button>
+        </div>
       </div>
-      <div className="mx-80">
-        <h2>My Watchlist</h2>
-        <div className="w-full h-150 rounded-lg border mt-3">
+      <div className="mx-20">
+        <h2 className="text-xl">My Watchlist</h2>
+        <div className="w-full h-150 border mt-3 rounded-lg">
           {films.length === 0 ? (
-            <div className="">
-              <p>Belum ada film.</p>{' '}
+            <div className="flex justify-center h-full items-center text-3xl">
+              <p>Ayo masukkan tontonan pertama</p>{' '}
             </div>
+          ) : filterFilm.length === 0 ? (
+            <p>Film tidak ditemukan.</p>
           ) : (
-            films.map((film) => (
-              <div key={film.id}>
-                <div className="flex">
-                  <div className="ms-auto">
-                    <Button onClick={() => deleteFilm(film.id)}>Hapus</Button>
-                  </div>
-                </div>
-                <div className="grid grid-flow-col grid-rows-3 gap-4">
+            filterFilm.map((film) => (
+              <div key={film.id} onClick={() => navigate(`/film/${film.id}`)} className="cursor-pointer border m-5 rounded-2xl">
+                <div className="grid grid-flow-col grid-rows-3 grid-cols-2 gap-4 mx-30 py-5">
                   <img className="row-span-3 max-h-50 max-w-50" src={film.image} alt={film.title} />
-                  <h1>{film.title}</h1>
+                  <h1 className="text-xl">{film.title}</h1>
                   <p>{film.type}</p>
-                  <p onClick={() => navigate(`/film/${film.id}`)} className="cursor-pointer">
-                    Klik
-                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div
+                        className="bg-purple-600 h-3 rounded-full"
+                        style={{
+                          width: `${progresWatch(film)}%`,
+                        }}
+                      />
+                    </div>
+                    <p className="shrink-0">{progresWatch(film)}%</p>
+                  </div>
                 </div>
               </div>
             ))

@@ -7,18 +7,32 @@ export default function AddEpisode() {
   const { id } = useParams();
   const navigate = useNavigate();
   function handleClick() {
-    navigate('/showdetails');
+    navigate(`/film/${id}`);
   }
+
+  const savedFilms = localStorage.getItem('films');
+  const films: Film[] = savedFilms ? JSON.parse(savedFilms) : [];
+
+  const film = films.find((item) => item.id === Number(id));
 
   const [epsNum, setEpsNum] = useState('');
   const [epsTit, setEpsTit] = useState('');
-  const [platform, setPlatform] = useState('');
   const [link, setLink] = useState('');
   const [status, setStatus] = useState(false);
   const [season, setSeason] = useState('');
 
   //   TOMBOL SAVE
   const saveEps = (filmId: number) => {
+    if (!epsNum || !epsTit || !link) {
+      alert('Semua wajib diisi');
+      return;
+    }
+
+    if (film?.type === 'TV Series' && !season.trim()) {
+      alert('Season wajib diisi');
+      return;
+    }
+
     const savedEpis = localStorage.getItem('films');
     const episod: Film[] = savedEpis ? JSON.parse(savedEpis) : [];
 
@@ -26,10 +40,9 @@ export default function AddEpisode() {
       id: Date.now(),
       epsNum,
       epsTit,
-      platform,
       link,
       status,
-      season,
+      season: film?.type === 'TV Series' ? season : '',
     };
 
     const updatedEpisode = episod.map((film) =>
@@ -46,70 +59,89 @@ export default function AddEpisode() {
     navigate(`/film/${id}`);
   };
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex">
-        <Button onClick={handleClick}>←</Button>
-        <h1>Add Episode</h1>
-      </div>
-      <div className="">
-        <p>
-          Episode Number <span className="text-red-600">*</span>
-        </p>
-        <input
-          type="text"
-          className="border"
-          value={epsNum}
-          onChange={(e) => {
-            if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
-              alert('Masukkan angka yang benar');
-            } else {
-              setEpsNum(e.target.value);
-            }
-          }}
-        />
-        <p>
-          Episode Title <span className="text-red-600">*</span>
-        </p>
-        <input type="text" className="border" value={epsTit} onChange={(e) => setEpsTit(e.target.value)} />
-        <p>
-          Platform (Youtube/Netflix/Others)<span className="text-red-600">*</span>
-        </p>
-        <input type="text" className="border" value={platform} onChange={(e) => setPlatform(e.target.value)} />
-        <p>
-          Link (Youtube/Netflix/Others) <span className="text-red-600">*</span>
-        </p>
-        <input type="text" className="border" value={link} onChange={(e) => setLink(e.target.value)} />
-        <p>
-          Season <span className="text-red-600">*</span>
-        </p>
-        <input
-          type="text"
-          className="border"
-          value={season}
-          onChange={(e) => {
-            if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
-              alert('Masukkan angka yang benar');
-            } else {
-              setSeason(e.target.value);
-            }
-          }}
-        />
-      </div>
-      <div className="">
-        <p>Status</p>
-        <div className="">
-          <label>
-            <input type="radio" checked={status === true} onChange={() => setStatus(true)} />
-            Watched
-          </label>
-          <label>
-            <input type="radio" checked={status === false} onChange={() => setStatus(false)} />
-            Not Watched
-          </label>
+    <div className="min-h-screen bg-gray-900 text-gray-50">
+      <div className="max-w-xl mx-auto px-4 sm:px-6 py-6">
+        <div className="flex items-center gap-4 mb-8">
+          <Button variant="outline" onClick={handleClick} className="bg-purple-600">
+            ←
+          </Button>
+          <h1 className="text-xl sm:text-2xl font-semibold">Add Episode</h1>
         </div>
-      </div>
-      <div className="">
-        <Button onClick={() => saveEps(Number(id))}>Save Episode</Button>
+        <div className="grid grid-cols-1 gap-5">
+          <div>
+            <p className="mb-2">
+              Episode Number <span className="text-red-600">*</span>
+            </p>
+            <input
+              type="text"
+              className="border rounded-lg w-full h-10 px-3 bg-gray-800"
+              placeholder="e.g. 1"
+              value={epsNum}
+              onChange={(e) => {
+                if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
+                  alert('Masukkan angka yang benar');
+                } else {
+                  setEpsNum(e.target.value);
+                }
+              }}
+            />
+          </div>
+          <div>
+            <p className="mb-2">
+              Episode Title <span className="text-red-600">*</span>
+            </p>
+            <input type="text" className="border rounded-lg w-full h-10 px-3 bg-gray-800" placeholder="e.g. The Flame Hashira Kyojuro Rengoku" value={epsTit} onChange={(e) => setEpsTit(e.target.value)} />
+          </div>
+          <div>
+            <p className="mb-2">
+              Link (Youtube/Netflix/Others) <span className="text-red-600">*</span>
+            </p>
+            <input type="text" className="border rounded-lg w-full h-10 px-3 bg-gray-800" placeholder="https://www.youtube.com/watch?v=" value={link} onChange={(e) => setLink(e.target.value)} />
+          </div>
+          {film?.type === 'TV Series' && (
+            <div>
+              <p className="mb-2">
+                Season <span className="text-red-600">*</span>
+              </p>
+              <input
+                type="text"
+                placeholder="e.g. 1"
+                className="border rounded-sm w-full h-10 px-3 bg-gray-800"
+                value={season}
+                onChange={(e) => {
+                  if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
+                    alert('Masukkan angka yang benar');
+                  } else {
+                    setSeason(e.target.value);
+                  }
+                }}
+              />
+            </div>
+          )}
+        </div>
+        <div className="mt-6">
+          <p className="mb-3">
+            Status <span className="text-red-600">*</span>
+          </p>
+          <div className="flex flex-wrap gap-6">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="radio" checked={status === true} onChange={() => setStatus(true)} className="accent-purple-600" />
+              Watched
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="radio" checked={status === false} onChange={() => setStatus(false)} className="accent-purple-600" />
+              Not Watched
+            </label>
+          </div>
+        </div>
+        <div className="flex justify-end gap-3 mt-8">
+          <Button onClick={handleClick} variant="outline" className="bg-gray-700 text-white">
+            Cancel
+          </Button>
+          <Button onClick={() => saveEps(Number(id))} variant="outline" className="bg-purple-600">
+            Save Episode
+          </Button>
+        </div>
       </div>
     </div>
   );

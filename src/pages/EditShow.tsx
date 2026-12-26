@@ -9,10 +9,25 @@ const options = [
   { value: 'Movie', label: 'Movie' },
 ];
 
+const customStyles = {
+  control: (provided: any) => ({
+    ...provided,
+    width: '100%',
+    borderRadius: '8px',
+    boxShadow: 'none',
+    textAlign: 'left',
+  }),
+  option: (provided: any, state: any) => ({
+    ...provided,
+    color: state.isSelected ? 'black' : 'grey',
+    backgroundColor: state.isSelected ? 'Lightgrey' : 'White',
+  }),
+};
+
 export default function EditShow() {
   const navigate = useNavigate();
   function handleClick() {
-    navigate('/');
+    navigate(`/film/${id}`);
   }
 
   const { id } = useParams();
@@ -20,6 +35,7 @@ export default function EditShow() {
   const [image, setImage] = useState('');
   const [title, setTitle] = useState('');
   const [type, setType] = useState('');
+  const [genre, setGenre] = useState('');
   const [des, setDes] = useState('');
 
   // INPUT UPLOAD GAMBAR
@@ -61,6 +77,7 @@ export default function EditShow() {
 
     setTitle(film.title);
     setType(film.type);
+    setGenre(film.genre);
     setDes(film.des);
     setImage(film.image);
   }, [id, navigate]);
@@ -77,6 +94,7 @@ export default function EditShow() {
             image,
             title,
             type,
+            genre,
             des,
           }
         : film,
@@ -88,36 +106,60 @@ export default function EditShow() {
   };
 
   return (
-    <div className="mx-100">
-      <div className="flex gap-3 ">
-        <Button onClick={handleClick}>←</Button>
-        <h2>Add New Show / Movie</h2>
-      </div>
-      <div className="w-80 h-120 border rounded-lg row-span-3">
-        <input type="file" accept="image/*" onChange={handleUpload} />
-        {image && <img src={image} alt="preview" width="150" />}
-      </div>
-      <div className="grid grid-flow-col grid-rows-3 gap-4">
-        <div className="">
-          <p>
-            Title <span className="text-red-600">*</span>
-          </p>
-          <input type="text" placeholder="e.g. Attack on Titan" className="border rounded-sm" value={title} onChange={(e) => setTitle(e.target.value)} />
+    <div className="min-h-screen bg-gray-900 text-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5">
+        <div className="flex items-center gap-4 mb-6">
+          <Button onClick={handleClick} variant="outline" className="bg-purple-600">
+            ←
+          </Button>
+          <h2 className="text-xl sm:text-2xl">Edit Show / Movie</h2>
         </div>
-        <div>
-          <p>
-            Type <span className="text-red-600">*</span>
-          </p>
-          <Select options={options} onChange={(selected) => setType(selected?.value ?? '')}></Select>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+          <div className="w-full h-80 sm:h-100 lg:h-120 border rounded-lg overflow-hidden relative">
+            <label htmlFor="imageUpload" className="cursor-pointer flex flex-col h-full justify-center items-center">
+              {!image && (
+                <>
+                  <p>Upload poster</p>
+                  <p className="text-sm text-gray-400">JPG, PNG, WEBP (Max. 2MB)</p>
+                </>
+              )}
+            </label>
+            <input id="imageUpload" type="file" accept="image/*" onChange={handleUpload} className="hidden" />
+            {image && <img src={image} alt="preview" className="absolute inset-0 w-full h-full object-cover" />}
+          </div>
+          <div className="flex flex-col gap-5 min-h-0 lg:h-120">
+            <div>
+              <p className="mb-2">
+                Title <span className="text-red-600">*</span>
+              </p>
+              <input type="text" placeholder="e.g. Attack on Titan" className="border rounded-sm w-full h-10 px-3" value={title} onChange={(e) => setTitle(e.target.value)} />
+            </div>
+            <div>
+              <p className="mb-2">
+                Type <span className="text-red-600">*</span>
+              </p>
+              <Select options={options} styles={customStyles} onChange={(selected) => setType(selected?.value ?? '')} />
+            </div>
+            <div>
+              <p className="mb-2">
+                Genre <span className="text-red-600">*</span>
+              </p>
+              <input type="text" placeholder="e.g. Action, Adventure, Fantasy" className="border rounded-sm w-full h-10 px-3" value={genre} onChange={(e) => setGenre(e.target.value)} />
+            </div>
+            <div className="flex flex-col flex-1 min-h-0">
+              <p className="mb-2">Description (optional)</p>
+              <textarea className="w-full flex-1 min-h-32 p-3 border rounded-sm resize-none" placeholder="Short description about this show or movie..." value={des} onChange={(e) => setDes(e.target.value)} />
+            </div>
+          </div>
         </div>
-        <div>
-          <p>Description (optional)</p>
-          <textarea name="" id="" className="border" value={des} onChange={(e) => setDes(e.target.value)}></textarea>
+        <div className="flex justify-end gap-3 mt-8">
+          <Button variant="outline" className="bg-purple-600" onClick={handleClick}>
+            Cancel
+          </Button>
+          <Button variant="outline" className="bg-purple-600" onClick={updateFilm}>
+            Save
+          </Button>
         </div>
-      </div>
-      <div className="">
-        <Button onClick={handleClick}>Cancel</Button>
-        <Button onClick={updateFilm}>Save</Button>
       </div>
     </div>
   );

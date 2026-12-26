@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
-import type { Film } from '@/types/Film';
+import type { Film, Epis } from '@/types/Film';
 import { useEffect, useState } from 'react';
 
 export default function Home() {
@@ -35,47 +35,96 @@ export default function Home() {
     return Math.round((watchEpis / totalEpisode) * 100);
   };
 
+  // PRESENTASE SEASON
+  const progresSeason = (episodes: Epis[], season: string) => {
+    const seasonEpisodes = episodes.filter((epis) => epis.season === season);
+
+    if (seasonEpisodes.length === 0) return 0;
+
+    const watched = seasonEpisodes.filter((epis) => epis.status).length;
+
+    return Math.round((watched / seasonEpisodes.length) * 100);
+  };
+
   return (
-    <div className="bg-gray-900 text-gray-50">
-      <div className="flex mx-20 py-4">
-        <h1 className="text-3xl">MyWatch</h1>
-        <div className="flex ms-auto gap-5">
-          <input type="text" placeholder="Search my watchlist.." className="border rounded-lg px-3" value={search} onChange={(e) => setSearch(e.target.value)}></input>
-          <Button variant="outline" onClick={handleClick} className="bg-purple-600">
+    <div className="min-h-screen bg-gray-900 text-gray-50">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 px-4 sm:px-6 lg:px-10 py-4">
+        <h1 className="text-3xl font-semibold">MyWatch</h1>
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 sm:ms-auto">
+          <input type="text" placeholder="Search my watchlist.." className="border rounded-lg px-3 py-2 w-full sm:w-64 bg-gray-800" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Button variant="outline" onClick={handleClick} className="bg-purple-600 hover:bg-purple-700 w-full sm:w-auto">
             + Add New
           </Button>
         </div>
       </div>
-      <div className="mx-20">
-        <h2 className="text-xl">My Watchlist</h2>
-        <div className="w-full h-150 border mt-3 rounded-lg">
+      <div className="px-4 sm:px-6 lg:px-10 pb-6">
+        <h2 className="text-xl font-semibold">My Watchlist</h2>
+        <div className="w-full h-150 border mt-3 rounded-lg overflow-y-auto">
           {films.length === 0 ? (
-            <div className="flex justify-center h-full items-center text-3xl">
-              <p>Ayo masukkan tontonan pertama</p>{' '}
+            <div className="flex justify-center items-center h-full text-center text-xl sm:text-3xl px-4">
+              <p>Ayo masukkan tontonan pertama</p>
             </div>
           ) : filterFilm.length === 0 ? (
-            <p>Film tidak ditemukan.</p>
+            <div className="flex justify-center items-center h-full text-center text-xl sm:text-3xl px-4">
+              <p>Film tidak ditemukan</p>
+            </div>
           ) : (
-            filterFilm.map((film) => (
-              <div key={film.id} onClick={() => navigate(`/film/${film.id}`)} className="cursor-pointer border m-5 rounded-2xl">
-                <div className="grid grid-flow-col grid-rows-3 grid-cols-2 gap-4 mx-30 py-5">
-                  <img className="row-span-3 max-h-50 max-w-50" src={film.image} alt={film.title} />
-                  <h1 className="text-xl">{film.title}</h1>
-                  <p>{film.type}</p>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="w-full bg-gray-200 rounded-full h-3">
-                      <div
-                        className="bg-purple-600 h-3 rounded-full"
-                        style={{
-                          width: `${progresWatch(film)}%`,
-                        }}
-                      />
+            filterFilm.map((film) => {
+              const seasons = [...new Set((film.episodes ?? []).map((epis) => epis.season))].sort((a, b) => Number(a) - Number(b));
+              return (
+                <div key={film.id} onClick={() => navigate(`/film/${film.id}`)} className="cursor-pointer border m-3 sm:m-5 rounded-2xl hover:bg-gray-800 transition">
+                  <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)_minmax(220px,1fr)] gap-5 lg:gap-10 p-4 sm:p-5">
+                    <div className="flex justify-center items-start">
+                      <img className="w-40 h-52 object-cover rounded-lg" src={film.image} alt={film.title} />
                     </div>
-                    <p className="shrink-0">{progresWatch(film)}%</p>
+                    <div className="flex flex-col gap-4 min-w-0">
+                      <h2 className="text-xl font-semibold">{film.title}</h2>
+                      <p className="text-gray-400">{film.type}</p>
+                      <p className="text-gray-400">{film.genre}</p>
+                      <div>
+                        <div className="flex justify-between mb-2">
+                          <p className="text-sm font-medium">Total Progress</p>
+                          <p className="text-sm shrink-0">{progresWatch(film)}%</p>
+                        </div>
+                        <div className="w-full bg-gray-700 rounded-full h-3">
+                          <div
+                            className="bg-purple-600 h-3 rounded-full"
+                            style={{
+                              width: `${progresWatch(film)}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-4 min-w-0">
+                      {film.type === 'TV Series' && seasons.length > 0 && (
+                        <div className="pt-3 lg:pt-0">
+                          <h3 className="font-medium mb-3">Season Progress</h3>
+                          <div className="flex flex-col gap-4">
+                            {seasons.map((season) => (
+                              <div key={season}>
+                                <div className="flex justify-between mb-2">
+                                  <p className="text-sm">Season {season}</p>
+                                  <p className="text-sm shrink-0">{progresSeason(film.episodes ?? [], season)}%</p>
+                                </div>
+                                <div className="w-full h-3 bg-gray-700 rounded-full">
+                                  <div
+                                    className="h-3 bg-purple-600 rounded-full"
+                                    style={{
+                                      width: `${progresSeason(film.episodes ?? [], season)}%`,
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>

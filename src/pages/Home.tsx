@@ -19,10 +19,17 @@ export default function Home() {
     }
   }, []);
 
-  // FILTER NAMA FILM
+  // FILTER FILM
   const [search, setSearch] = useState('');
+  const [filterType, setFilterType] = useState('All');
 
-  const filterFilm = films.filter((film) => film.title.toLowerCase().includes(search.toLowerCase()));
+  const filterFilm = films.filter((film) => {
+    const matchSearch = film.title.toLowerCase().includes(search.toLowerCase());
+
+    const matchType = filterType === 'All' || film.type === filterType;
+
+    return matchSearch && matchType;
+  });
 
   // PRESENTASE WATCH
   const progresWatch = (film: Film) => {
@@ -58,7 +65,11 @@ export default function Home() {
         </div>
       </div>
       <div className="px-4 sm:px-6 lg:px-10 pb-6">
-        <h2 className="text-xl font-semibold">My Watchlist</h2>
+        <select value={filterType} onChange={(e) => setFilterType(e.target.value)} className="border rounded-lg px-3 h-7 w-full sm:w-30 bg-gray-900">
+          <option value="All">All</option>
+          <option value="TV Series">TV Series</option>
+          <option value="Movie">Movie</option>
+        </select>
         <div className="w-full h-150 border mt-3 rounded-lg overflow-y-auto">
           {films.length === 0 ? (
             <div className="flex justify-center items-center h-full text-center text-xl sm:text-3xl px-4">
@@ -83,20 +94,24 @@ export default function Home() {
                         <p className="text-white">{film.type}</p>
                       </div>
                       <p className="text-gray-400">{film.genre}</p>
-                      <div>
-                        <div className="flex justify-between mb-2">
-                          <p className="text-sm font-medium">Total Progress</p>
-                          <p className="text-sm shrink-0">{progresWatch(film)}%</p>
+                      {progresWatch(film) === 100 ? (
+                        <p className="text-sm text-green-400 font-semibold">Completed</p>
+                      ) : (
+                        <div>
+                          <div className="flex justify-between mb-2">
+                            <p className="text-sm font-medium">Total Progress</p>
+                            <p className="text-sm shrink-0">{progresWatch(film)}%</p>
+                          </div>
+                          <div className="w-full bg-gray-700 rounded-full h-3">
+                            <div
+                              className="bg-purple-600 h-3 rounded-full"
+                              style={{
+                                width: `${progresWatch(film)}%`,
+                              }}
+                            />
+                          </div>
                         </div>
-                        <div className="w-full bg-gray-700 rounded-full h-3">
-                          <div
-                            className="bg-purple-600 h-3 rounded-full"
-                            style={{
-                              width: `${progresWatch(film)}%`,
-                            }}
-                          />
-                        </div>
-                      </div>
+                      )}
                     </div>
                     <div className="flex flex-col gap-4 min-w-0">
                       {film.type === 'TV Series' && seasons.length > 0 && (
@@ -107,16 +122,20 @@ export default function Home() {
                               <div key={season}>
                                 <div className="flex justify-between mb-2">
                                   <p className="text-sm">Season {season}</p>
-                                  <p className="text-sm shrink-0">{progresSeason(film.episodes ?? [], season)}%</p>
+                                  {progresSeason(film.episodes ?? [], season) !== 100 && <p className="text-sm shrink-0">{progresSeason(film.episodes ?? [], season)}%</p>}
                                 </div>
-                                <div className="w-full h-3 bg-gray-700 rounded-full">
-                                  <div
-                                    className="h-3 bg-purple-600 rounded-full"
-                                    style={{
-                                      width: `${progresSeason(film.episodes ?? [], season)}%`,
-                                    }}
-                                  />
-                                </div>
+                                {progresSeason(film.episodes ?? [], season) === 100 ? (
+                                  <p className="text-sm text-green-400 font-semibold">Completed</p>
+                                ) : (
+                                  <div className="w-full h-3 bg-gray-700 rounded-full">
+                                    <div
+                                      className="h-3 bg-purple-600 rounded-full"
+                                      style={{
+                                        width: `${progresSeason(film.episodes ?? [], season)}%`,
+                                      }}
+                                    />
+                                  </div>
+                                )}
                               </div>
                             ))}
                           </div>

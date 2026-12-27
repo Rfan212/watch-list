@@ -129,7 +129,7 @@ export default function TheShowDetails() {
             ) : (
               filteredEpisodes.map((epis) => (
                 <div key={epis.id} className="flex flex-col md:flex-row md:items-center gap-3 md:gap-5 p-4 border-b border-gray-700 last:border-b-0 hover:bg-gray-800">
-                  <div className="flex items-start gap-3 md:gap-7 min-w-0 flex-1">
+                  <div className="flex items-center gap-3 md:gap-7 min-w-0 flex-1">
                     <div className="w-10 h-10 rounded-full border border-gray-400 flex items-center justify-center shrink-0 bg-gray-800">
                       <span className="text-xs">{epis.epsNum}</span>
                     </div>

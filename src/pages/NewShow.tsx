@@ -17,6 +17,11 @@ const customStyles = {
     boxShadow: 'none',
     textAlign: 'left',
     backgroundColor: '#111827',
+
+    '&:hover': {
+      backgroundColor: '#1f2937',
+      borderColor: '#f9fafb',
+    },
   }),
   option: (provided: any, state: any) => ({
     ...provided,
@@ -98,14 +103,14 @@ export default function NewShow() {
     <div className="bg-gray-900 text-gray-50 min-h-screen">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-5">
         <div className="flex items-center gap-4 mb-6">
-          <Button variant="outline" onClick={handleClick} className="bg-purple-600">
+          <Button variant="outline" onClick={handleClick} className="bg-gray-900 font-extrabold text-xl">
             ←
           </Button>
-          <h2 className="text-xl sm:text-2xl">Add New Show / Movie</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold">Add New Show / Movie</h2>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
           <div className="w-full h-80 sm:h-100 lg:h-120 border rounded-lg overflow-hidden relative">
-            <label htmlFor="imageUpload" className="cursor-pointer flex flex-col h-full justify-center items-center">
+            <label htmlFor="imageUpload" className="cursor-pointer flex flex-col h-full justify-center items-center hover:bg-gray-800 transition">
               <p>
                 Upload poster <span className="text-red-600">*</span>
               </p>
@@ -119,7 +124,7 @@ export default function NewShow() {
               <p className="mb-2">
                 Title <span className="text-red-600">*</span>
               </p>
-              <input type="text" placeholder="e.g. Attack on Titan" className="border rounded-sm w-full h-10 px-3" value={title} onChange={(e) => setTitle(e.target.value)} />
+              <input type="text" placeholder="e.g. Attack on Titan" className="border rounded-sm w-full h-10 px-3 hover:bg-gray-800 transition" value={title} onChange={(e) => setTitle(e.target.value)} />
             </div>
             <div>
               <p className="mb-2">
@@ -131,11 +136,11 @@ export default function NewShow() {
               <p className="mb-2">
                 Genre <span className="text-red-600">*</span>
               </p>
-              <input type="text" placeholder="e.g. Action, Adventure, Fantasy" className="border rounded-sm w-full h-10 px-3" value={genre} onChange={(e) => setGenre(e.target.value)} />
+              <input type="text" placeholder="e.g. Action, Adventure, Fantasy" className="border rounded-sm w-full h-10 px-3 hover:bg-gray-800 transition" value={genre} onChange={(e) => setGenre(e.target.value)} />
             </div>
             <div className="flex flex-col flex-1 min-h-0">
               <p className="mb-2">Description (optional)</p>
-              <textarea className="w-full flex-1 min-h-32 p-3 border rounded-sm resize-none" placeholder="Short description about this show or movie..." value={des} onChange={(e) => setDes(e.target.value)} />
+              <textarea className="w-full flex-1 min-h-32 p-3 border rounded-sm resize-none hover:bg-gray-800 transition" placeholder="Short description about this show or movie..." value={des} onChange={(e) => setDes(e.target.value)} />
             </div>
           </div>
         </div>

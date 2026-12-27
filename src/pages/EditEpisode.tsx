@@ -65,7 +65,7 @@ export default function EditEpisode() {
     <div className="min-h-screen bg-gray-900 text-gray-50">
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-6">
         <div className="flex items-center gap-4 mb-8">
-          <Button variant="outline" className="bg-purple-600" onClick={handleClick}>
+          <Button variant="outline" className="bg-gray-900 font-extrabold text-xl" onClick={handleClick}>
             ←
           </Button>
           <h1 className="text-xl sm:text-2xl font-semibold">Edit Episode</h1>
@@ -77,7 +77,7 @@ export default function EditEpisode() {
             </p>
             <input
               type="text"
-              className="border rounded-lg w-full h-10 px-3 bg-gray-800 text-gray-50"
+              className="border rounded-lg w-full h-10 px-3 bg-gray-800 text-gray-50 hover:bg-gray-900 transition"
               value={epsNum}
               onChange={(e) => {
                 if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
@@ -92,13 +92,13 @@ export default function EditEpisode() {
             <p className="mb-2">
               Episode Title <span className="text-red-600">*</span>
             </p>
-            <input type="text" className="border rounded-lg w-full h-10 px-3 bg-gray-800 text-gray-50" value={epsTit} onChange={(e) => setEpsTit(e.target.value)} />
+            <input type="text" className="border rounded-lg w-full h-10 px-3 bg-gray-800 text-gray-50 hover:bg-gray-900 transition" value={epsTit} onChange={(e) => setEpsTit(e.target.value)} />
           </div>
           <div>
             <p className="mb-2">
               Link (Youtube/Netflix/Others) <span className="text-red-600">*</span>
             </p>
-            <input type="text" className="border rounded-lg w-full h-10 px-3 bg-gray-800 text-gray-50" value={link} onChange={(e) => setLink(e.target.value)} />
+            <input type="text" className="border rounded-lg w-full h-10 px-3 bg-gray-800 text-gray-50 hover:bg-gray-900 transition" value={link} onChange={(e) => setLink(e.target.value)} />
           </div>
           <div>
             {film?.type === 'TV Series' && (
@@ -109,7 +109,7 @@ export default function EditEpisode() {
                 <input
                   type="text"
                   placeholder="e.g. 1"
-                  className="border rounded-sm w-full h-10 px-3 bg-gray-800"
+                  className="border rounded-sm w-full h-10 px-3 bg-gray-800 hover:bg-gray-900 transition"
                   value={season}
                   onChange={(e) => {
                     if (!/^[0-9]*$/.test(e.target.value) || e.target.value === '0') {
@@ -139,11 +139,11 @@ export default function EditEpisode() {
           </div>
         </div>
         <div className="flex justify-end gap-3 mt-8">
-          <Button onClick={handleClick} variant="outline" className="bg-gray-700 text-white">
+          <Button onClick={handleClick} variant="outline" className="bg-gray-700 text-white w-18">
             Cancel
           </Button>
-          <Button onClick={updateEpis} variant="outline" className="bg-purple-600 text-white">
-            Save Episode
+          <Button onClick={updateEpis} variant="outline" className="bg-purple-600 text-white w-18">
+            Save
           </Button>
         </div>
       </div>

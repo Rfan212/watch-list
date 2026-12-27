@@ -51,8 +51,8 @@ export default function Home() {
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 px-4 sm:px-6 lg:px-10 py-4">
         <h1 className="text-3xl font-semibold">MyWatch</h1>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 sm:ms-auto">
-          <input type="text" placeholder="Search my watchlist.." className="border rounded-lg px-3 py-2 w-full sm:w-64 bg-gray-800" value={search} onChange={(e) => setSearch(e.target.value)} />
-          <Button variant="outline" onClick={handleClick} className="bg-purple-600 hover:bg-purple-700 w-full sm:w-auto">
+          <input type="text" placeholder="Search my watchlist.." className="border rounded-lg px-3 py-2 h-10 w-full sm:w-64 bg-gray-800" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Button variant="outline" onClick={handleClick} className="bg-purple-600 h-10 w-full sm:w-auto">
             + Add New
           </Button>
         </div>
@@ -79,7 +79,9 @@ export default function Home() {
                     </div>
                     <div className="flex flex-col gap-4 min-w-0">
                       <h2 className="text-xl font-semibold">{film.title}</h2>
-                      <p className="text-gray-400">{film.type}</p>
+                      <div className="w-20 text-center text-xs px-3 py-1 rounded-full bg-purple-600">
+                        <p className="text-white">{film.type}</p>
+                      </div>
                       <p className="text-gray-400">{film.genre}</p>
                       <div>
                         <div className="flex justify-between mb-2">

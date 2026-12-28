@@ -38,6 +38,16 @@ export default function EditEpisode() {
   }, [filmId, episodeId, navigate]);
 
   const updateEpis = () => {
+    if (!epsNum || !epsTit || !link) {
+      alert('Semua wajib diisi');
+      return;
+    }
+
+    if (film?.type === 'TV Series' && !season.trim()) {
+      alert('Season wajib diisi');
+      return;
+    }
+
     const updatedEpis = films.map((film) =>
       film.id === Number(filmId)
         ? {

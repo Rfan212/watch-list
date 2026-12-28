@@ -75,8 +75,8 @@ export default function NewShow() {
 
   // TOBOL SAVE
   const saveFilm = () => {
-    if (!title || !type || !image) {
-      alert('Gambar, title, dan type wajib diisi');
+    if (!title || !type || !genre || !image) {
+      alert('Gambar, title, type, dan genre wajib diisi');
       return;
     }
 

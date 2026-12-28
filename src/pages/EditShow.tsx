@@ -74,6 +74,11 @@ export default function EditShow() {
     reader.readAsDataURL(file);
   };
 
+  // DELETE PICTURE
+  const deletePicture = () => {
+    setImage('');
+  };
+
   useEffect(() => {
     const savedFilm = localStorage.getItem('films');
     const films: Film[] = savedFilm ? JSON.parse(savedFilm) : [];
@@ -93,6 +98,11 @@ export default function EditShow() {
   }, [id, navigate]);
 
   const updateFilm = () => {
+    if (!title || !type || !genre || !image) {
+      alert('Gambar, title, type, dan genre wajib diisi');
+      return;
+    }
+
     const savedFilms = localStorage.getItem('films');
 
     const films: Film[] = savedFilms ? JSON.parse(savedFilms) : [];
@@ -125,17 +135,25 @@ export default function EditShow() {
           <h2 className="text-xl sm:text-2xl font-semibold">Edit Show / Movie</h2>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
-          <div className="w-full h-80 sm:h-100 lg:h-120 border rounded-lg overflow-hidden relative">
-            <label htmlFor="imageUpload" className="cursor-pointer flex flex-col h-full justify-center items-center">
-              {!image && (
-                <>
-                  <p>Upload poster</p>
+          <div className="flex flex-col gap-3 w-full">
+            <div className="w-full h-80 sm:h-100 lg:h-120 border rounded-lg overflow-hidden relative">
+              {!image ? (
+                <label htmlFor="imageUpload" className="cursor-pointer flex flex-col h-full justify-center items-center">
+                  <p>
+                    Upload poster <span className="text-red-600">*</span>
+                  </p>
                   <p className="text-sm text-gray-400">JPG, PNG, WEBP (Max. 2MB)</p>
-                </>
+                </label>
+              ) : (
+                <img src={image} alt="preview" className="w-full h-full object-cover" />
               )}
-            </label>
-            <input id="imageUpload" type="file" accept="image/*" onChange={handleUpload} className="hidden" />
-            {image && <img src={image} alt="preview" className="absolute inset-0 w-full h-full object-cover" />}
+              <input id="imageUpload" type="file" accept="image/*" onChange={handleUpload} className="hidden" />
+            </div>
+            {image && (
+              <Button type="button" onClick={deletePicture} className="w-full bg-red-600 hover:bg-red-700 text-white">
+                Delete Picture
+              </Button>
+            )}
           </div>
           <div className="flex flex-col gap-5 min-h-0 lg:h-120">
             <div>

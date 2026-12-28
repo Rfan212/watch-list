@@ -163,10 +163,10 @@ export default function EditShow() {
           </div>
         </div>
         <div className="flex justify-end gap-3 mt-8">
-          <Button variant="outline" className="bg-purple-600" onClick={handleClick}>
+          <Button variant="outline" className="bg-gray-700 text-white w-18" onClick={handleClick}>
             Cancel
           </Button>
-          <Button variant="outline" className="bg-purple-600" onClick={updateFilm}>
+          <Button variant="outline" className="bg-purple-600 w-18" onClick={updateFilm}>
             Save
           </Button>
         </div>
